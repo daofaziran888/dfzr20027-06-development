@@ -29,4 +29,67 @@
   </div>
   <div id="items"></div>
 </section>
+<section id="power-section">
+  <h2>夜间备用供电交接</h2>
+  <p class="hint">村口泵站与安置点照明共用一台备用机。先让交接手机断网，再分别登记照明剩余可用时间和泵站开始抽水时刻；无实际插接与带载记录的一处只能记「待接」。</p>
+  <div class="net-banner" id="net-banner" role="status"></div>
+  <div class="controls">
+    <button id="go-offline" class="secondary" type="button">标记交接手机断网</button>
+    <button id="back-online" class="secondary" type="button" hidden>恢复联网</button>
+    <small id="offline-state">当前：联网</small>
+  </div>
+
+  <form id="power-form" class="power-form">
+    <label>供电对象
+      <select id="p-object" required>
+        <option value="安置点照明">安置点照明</option>
+        <option value="村口泵站">村口泵站</option>
+      </select>
+    </label>
+    <label>机组编号<input id="p-generator" required maxlength="40" placeholder="例如 GEN-009" autocomplete="off" /></label>
+    <label>机组容量上限<input id="p-capacity" required maxlength="20" placeholder="例如 100kW" autocomplete="off" /></label>
+    <label>试机结果
+      <select id="p-trial" required>
+        <option value="带载试机合格">带载试机合格</option>
+        <option value="空载试机">空载试机</option>
+        <option value="未试机">未试机</option>
+      </select>
+    </label>
+    <label>用电方式
+      <select id="p-usage" required>
+        <option value="连续供电">连续供电</option>
+        <option value="临时用电">临时用电</option>
+      </select>
+    </label>
+    <label>需求瓦数<input id="p-demand" required maxlength="20" placeholder="例如 90kW" autocomplete="off" /></label>
+    <div class="grid-two">
+      <label>实际插接
+        <select id="p-plug" required><option value="否">否</option><option value="是">是</option></select>
+      </label>
+      <label>带载记录
+        <select id="p-load" required><option value="否">否</option><option value="是">是</option></select>
+      </label>
+    </div>
+    <label>照明剩余可用时间（仅照明填）<input id="p-light-time" maxlength="20" placeholder="例如 6小时 / 90分钟" autocomplete="off" /></label>
+    <label>泵站开始抽水时刻（仅泵站填）
+      <span class="time-row">
+        <input id="p-pump-time" type="datetime-local" />
+        <button id="p-pump-now" class="secondary" type="button">取当前时刻</button>
+      </span>
+    </label>
+    <label>蓄电余量（灯组可支撑时长）<input id="p-battery" maxlength="20" placeholder="例如 6小时" autocomplete="off" /></label>
+    <label>负责人<input id="p-owner" maxlength="20" autocomplete="off" /></label>
+    <p class="power-preview" id="power-preview" aria-live="polite"></p>
+    <p><button id="power-submit" type="submit" disabled>断网后登记供电回执</button></p>
+  </form>
+</section>
+<section>
+  <div class="controls">
+    <h2>供电回执与换班核实</h2>
+    <button id="export-power" class="secondary">导出供电交接</button>
+  </div>
+  <div id="power-items"></div>
+  <h3 class="shift-title">换班核实</h3>
+  <div id="shift-items"></div>
+</section>
 </main><script type="module" src="./main.js"></script></body></html>

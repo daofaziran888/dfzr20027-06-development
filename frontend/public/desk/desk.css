@@ -151,3 +151,64 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+.net-banner {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eef4f1;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.net-banner.offline {
+  background: #fdece7;
+  border-color: #d98b7c;
+  color: #8a2f21;
+}
+.net-banner.warn {
+  background: #fff4e0;
+  border-color: #d8a24a;
+  color: #7a4e12;
+}
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.time-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.time-row input {
+  flex: 1;
+}
+.time-row button {
+  min-height: 40px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.power-preview {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 1.4em;
+}
+.power-preview.invalid {
+  color: #a22b28;
+}
+.shift-title {
+  margin: 18px 0 8px;
+  font-size: 17px;
+}
+.empty {
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}

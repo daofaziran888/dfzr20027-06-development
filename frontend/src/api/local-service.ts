@@ -66,11 +66,21 @@ export function runAction(key: string, id: number, action: string): ActionResult
       return { ok: false, message: hold.message }
     }
   }
+  // 领域级动作守卫（如备用供电的送电条件）：不满足条件的动作直接拒绝并回执原因。
+  const domain = domainFor(key)
+  if ('guardAction' in domain && typeof domain.guardAction === 'function') {
+    const blocked = domain.guardAction(action, rows[index], rows)
+    if (blocked) {
+      return { ok: false, message: blocked }
+    }
+  }
   const lastStatus = meta.statuses[meta.statuses.length - 1]
+  // 标准模块的办结态是「已确认」；自定义状态流（如备用供电）取倒数第二个状态为办结态（已送电）。
+  const settledStatus = meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 2]
   const updated: EntryRow = {
     ...rows[index],
     status: target,
-    pending: target !== lastStatus && target !== '已确认',
+    pending: target !== lastStatus && target !== settledStatus,
     abnormal: NEGATIVE_ACTIONS.some((verb) => action.startsWith(verb)),
   }
   const next = [...rows]

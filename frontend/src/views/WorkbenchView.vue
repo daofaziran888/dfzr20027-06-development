@@ -120,7 +120,10 @@ const stats = computed(() => [
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
   {
     label: meta.metrics[2],
-    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
+    // 有「已确认」的模块沿用旧口径；自定义状态流（如备用供电）统计除首态与末态外的全部活跃状态。
+    value: meta.statuses.includes('已确认')
+      ? rows.value.filter((row) => row.status === '已确认').length
+      : rows.value.filter((row) => meta.statuses.slice(1, -1).includes(String(row.status))).length,
   },
 ])
 const statusSummary = computed(() =>
